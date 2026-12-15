@@ -1,0 +1,14 @@
+{
+  "name": "otsai-fitting-room",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/build.mjs && node scripts/preview.mjs",
+    "test": "node scripts/build.mjs && node tests/shop-import.mjs && node tests/preview.mjs"
+  }
+}

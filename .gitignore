@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.*
+.dev.vars*
+.openai/
+.wrangler/
+worker/owner*
+*.pem
+*.key
+*.log
+*.enc
+*.har
+*.sqlite*
