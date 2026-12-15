@@ -1,0 +1,59 @@
+<section id="shop" hidden aria-labelledby="shopTitle">
+  <div class="pagehead shopHead"><div><h1 id="shopTitle">쇼핑 피팅룸</h1><p>상품 주소를 붙여넣고, 내 옷과 함께 입은 모습을 비교하세요.</p></div><button class="btn" id="shopPerson" type="button">피팅 인물 변경</button></div>
+  <div class="shopGrid">
+    <aside class="shopDesk">
+      <section class="shopProduct" aria-labelledby="shopProductHeading">
+        <h2 id="shopProductHeading">피팅 상품</h2>
+        <form id="quickShopForm" class="quickShop"><label for="quickShopUrl">상품 또는 이미지 주소</label><div class="shopLinkRow"><input id="quickShopUrl" type="text" inputmode="url" autocomplete="off" placeholder="주소 붙여넣기"><button type="submit" class="btn dark">불러오기</button></div><p id="quickShopStatus" role="status"></p></form>
+        <div class="shopProductInfo" id="shopProductInfo"><img id="shopThumb" alt=""><div><small id="shopSource"></small><h3 id="shopName"></h3><p id="shopKind"></p></div><button class="textbtn" id="shopReset" type="button" hidden>빼기</button></div>
+        <ul id="shopCart" hidden aria-label="함께 입을 쇼핑몰 상품"></ul>
+        <p id="shopEmpty" hidden></p>
+        <div class="shopSourceActions"><button class="btn dark" id="shopUpload" type="button">사진으로 추가</button><button class="btn" id="shopSaved" type="button">상품 보관함</button></div>
+      </section>
+<section class="shopMatches" id="shopMatches" aria-labelledby="shopMatchesHeading" hidden>
+        <h2 id="shopMatchesHeading">이 상품으로 입을 수 있는 코디</h2>
+        <div class="matchScope" role="group" aria-label="조합에 사용할 옷"><button type="button" data-match-scope="mine" id="shopMatchMine">내가 등록한 옷</button><button type="button" data-match-scope="all" id="shopMatchAll">체험 옷 포함</button></div>
+        <p id="shopMatchStatus" role="status" aria-live="polite"></p>
+        <details class="matchAbout"><summary>조합을 고른 기준</summary><p>선택한 상품과 꼭 입을 옷을 고정하고, 날씨에 맞는 겹침과 스타일 제외 조건을 반영해 가능한 조합을 세요. 모자만 바뀌거나 같은 사진인 옷은 중복으로 세지 않아요. 추천은 각 부위에서 오늘의 조건과 가까운 두 벌을 우선해요.</p></details>
+        <div id="shopMatchList"></div>
+        <button type="button" class="textbtn" id="shopMatchMore" hidden>다른 조합 더 보기</button>
+        <div id="shopMatchBrowse" hidden>
+          <button type="button" class="textbtn" id="shopMatchSwitch">전체 조합 둘러보기</button>
+          <div id="shopMatchPager" hidden><div class="matchPageControls"><button type="button" class="btn small" id="shopMatchPrev">이전</button><span id="shopMatchRange" aria-live="polite"></span><button type="button" class="btn small" id="shopMatchNext">다음</button></div>
+            <form id="shopMatchJump" hidden><label for="shopMatchNumber">조합 번호</label><input id="shopMatchNumber" inputmode="numeric" maxlength="34" type="text"><button type="submit" class="btn small">이동</button></form>
+          </div>
+        </div>
+        <div class="matchRelated" id="shopMatchRelated"></div>
+      </section>
+      <section id="shopStyling" class="shopStyling" aria-labelledby="shopStylingHeading"><h2 id="shopStylingHeading">내 옷 조합</h2>
+        <div id="shopShirtField" hidden><label for="shopShirtMode">셔츠 입는 방법</label><div class="selectWrap"><select id="shopShirtMode"><option value="open">티 위에 열어 입기</option><option value="single">셔츠만 입기</option></select></div></div>
+        <label id="shopBaseLabel" for="shopBase">비교할 내 옷</label><div class="selectWrap"><select id="shopBase"></select></div>
+        <div id="shopInnerField" hidden><label for="shopInner" id="shopInnerLabel">안에 입을 내 상의</label><div class="selectWrap"><select id="shopInner"></select></div></div>
+        <label id="shopPartnerLabel" for="shopPartner">함께 입을 옷</label><div class="selectWrap"><select id="shopPartner"></select></div>
+        <p class="shopNote" id="shopRule"></p><a href="#closet" class="sceneJump" id="shopClosetLink" hidden>내 옷장 열기</a>
+      </section>
+    </aside>
+    <section class="shopResult" aria-labelledby="shopResultTitle">
+      <div class="shopResultHead"><h2 id="shopResultTitle" tabindex="-1">착장 비교</h2><div class="shopLookbookTools"><span id="shopModelName"></span><button class="btn small" type="button" id="shopLookbook" hidden>기본 착장 예시</button><button class="btn small" type="button" id="shopPhotoHistory">착용 사진 기록</button></div></div>
+      <div class="shopLead" id="shopLead">
+        <p class="shopChanges" id="shopChanges" hidden></p>
+        <div class="shopPhotoActions" id="shopPhotoActions" hidden><span id="shopPhotoLabel" role="status"></span><button type="button" class="btn" id="shopLocalPreview" hidden>피팅 미리보기</button><button type="button" class="btn dark" id="pendingMake" aria-describedby="shopGenerationHint">이 조합으로 착용 사진 만들기</button><button type="button" class="btn dark" id="shopComparePerson" hidden>원본과 비교</button><button type="button" class="btn small" id="shopCancelPhoto" hidden>생성 중단</button></div>
+        <p class="shopNote" id="shopGenerationHint" aria-live="polite" hidden></p>
+        <button type="button" class="btn dark" id="shopChooseInput" hidden>비교할 상품 추가</button>
+        <button type="button" class="btn" id="shopNeedPerson" hidden>내 전신 사진 등록</button>
+        <div id="shopReplaced" class="shopReplaced" hidden><span role="status" id="shopReplacedText"></span><button type="button" class="textbtn" id="shopUndoReplace">교체 되돌리기</button></div>
+      </div>
+      <div class="compareModes" role="group" aria-label="착장 보기 방식"><button type="button" data-view="after" aria-pressed="true">쇼핑 코디</button><button type="button" data-view="before" aria-pressed="false">내 옷 코디</button><button type="button" data-view="both" aria-pressed="false">나란히 보기</button></div>
+      <div class="shopPair" data-view="after" aria-busy="true">
+        <figure><figcaption><b id="shopBeforeHeading">내 옷장 코디</b><span id="shopBeforeName"></span></figcaption><div class="shopFrame"><canvas id="shopLeft" width="720" height="900" role="img" aria-label="내 옷으로 맞춘 착장"></canvas></div></figure>
+        <figure><figcaption><b id="shopAfterHeading">쇼핑 상품 코디</b><span id="shopAfterName"></span></figcaption><div class="shopFrame"><canvas id="shopRight" width="720" height="900" role="img" aria-label="같은 인물에 쇼핑몰 옷을 입힌 착장"></canvas><section class="outfitBoard" id="shopPending" aria-labelledby="pendingHeading" hidden><h3 id="pendingHeading">피팅할 옷</h3><ul id="pendingItems"></ul></section></div></figure>
+      </div>
+      <details id="shopPhotoOptions" class="shopPhotoOptions" hidden><summary>착용 사진 옵션</summary><div><button type="button" class="btn small" id="shopFullBoard">전체 코디 사진 다시 만들기</button><button type="button" class="btn small" id="shopMakePhoto" disabled>상의·하의 AI 피팅</button></div></details>
+      <p id="shopPhotoScope" class="shopNote" aria-live="polite"></p>
+      <p id="shopPhotoMessage" class="shopNote" role="status" aria-live="polite"></p>
+      <button id="shopExternalRecovery" type="button" class="btn small" hidden>공식 데모로 피팅</button>
+      <p id="shopStatus" role="status" aria-live="polite"></p>
+      <div class="shopShared"><div class="shopSharedHead"><h3>두 착장에 함께 입은 옷</h3><button class="btn small" type="button" id="shopNext">다른 조합</button></div><div id="shopSharedItems"></div></div>
+    </section>
+  </div>
+</section>
