@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import worker from '../dist/server/index.js';
+const get = path => worker.fetch(new Request('http://127.0.0.1:4173'+path),{});
+const response = await get('/');
+assert.equal(response.status,200);
+const page=await response.text();
+assert.ok(page.includes('옷사이') && !page.includes('/* WARDROBE_SYNC */'));
+assert.match(await (await get('/api/session.js')).text(),/"owner":false/);
+for (const path of ['/api/owner-looks.js','/api/owner-preset.js']) assert.equal((await get(path)).status,403);
+assert.equal((await get('/api/wardrobe')).status,401);
+console.log('Guest page and private-data checks passed');
